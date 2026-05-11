@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Blue Neon UI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron',sans-serif;
+}
+
+body{
+    background:#020817;
+    color:white;
+    padding:20px;
+}
+
+.container{
+    max-width:430px;
+    margin:auto;
+}
+
+/* TOPBAR */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#66d9ff;
+    text-shadow:0 0 15px #00c3ff;
+}
+
+.icons{
+    display:flex;
+    gap:12px;
+}
+
+.icon{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#081120;
+    border:1px solid #00c3ff;
+    color:#66d9ff;
+    box-shadow:0 0 15px #00c3ff;
+}
+
+/* BANNER */
+
+.banner{
+    width:100%;
+    height:240px;
+    border-radius:30px;
+    overflow:hidden;
+    border:2px solid #00c3ff;
+    box-shadow:
+    0 0 20px #00c3ff,
+    0 0 45px #0077ff;
+}
+
+.banner img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* MENU */
+
+.menu{
+    display:flex;
+    gap:15px;
+    margin-top:28px;
+}
+
+.btn{
+    flex:1;
+    padding:18px;
+    border:none;
+    border-radius:22px;
+    font-size:15px;
+    cursor:pointer;
+    color:white;
+    background:#071220;
+    border:2px solid #008cff;
+    transition:0.3s;
+}
+
+.active{
+    background:linear-gradient(45deg,#0077ff,#00d9ff);
+    box-shadow:0 0 25px #00c3ff;
+}
+
+.btn:hover{
+    transform:scale(1.03);
+}
+
+/* FORM */
+
+.card{
+    margin-top:30px;
+}
+
+.label{
+    margin-bottom:14px;
+    font-size:18px;
+    color:#8ee8ff;
+}
+
+.input{
+    width:100%;
+    padding:22px;
+    border:none;
+    outline:none;
+    border-radius:22px;
+    background:#081120;
+    color:white;
+    border:1px solid #00aaff;
+    font-size:15px;
+    box-shadow:0 0 10px rgba(0,195,255,0.3);
+}
+
+.select{
+    width:100%;
+    padding:22px;
+    border:none;
+    outline:none;
+    border-radius:22px;
+    background:#081120;
+    color:white;
+    border:1px solid #00aaff;
+    font-size:15px;
+    box-shadow:0 0 10px rgba(0,195,255,0.3);
+}
+
+/* SEND */
+
+.send{
+    width:100%;
+    margin-top:35px;
+    padding:24px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(90deg,#0077ff,#00e1ff);
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0 0 35px #00c3ff;
+    transition:0.3s;
+}
+
+.send:hover{
+    transform:scale(1.02);
+}
+
+/* STATUS */
+
+.status{
+    margin-top:20px;
+    background:#071220;
+    border:1px solid #00aaff;
+    padding:18px;
+    border-radius:18px;
+    display:none;
+    box-shadow:0 0 15px rgba(0,195,255,0.4);
+}
+
+/* NAVBAR */
+
+.navbar{
+    margin-top:35px;
+    background:#071220;
+    border:1px solid #008cff;
+    border-radius:30px;
+    padding:18px;
+    display:flex;
+    justify-content:space-around;
+    box-shadow:0 0 25px #0077ff;
+}
+
+.nav{
+    text-align:center;
+    font-size:13px;
+    color:#d0d0d0;
+}
+
+.nav.active{
+    color:#66d9ff;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:480px){
+
+.banner{
+    height:220px;
+}
+
+.logo{
+    font-size:20px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="logo">
+            Dewa Vernosa
+        </div>
+
+        <div class="icons">
+            <div class="icon">🎧</div>
+            <div class="icon">👤</div>
+        </div>
+
+    </div>
+
+    <!-- BANNER -->
+
+    <div class="banner">
+
+        <img src="vernosa.jpg">
+
+    </div>
+
+    <!-- MENU -->
+
+    <div class="menu">
+
+        <button class="btn active" id="nomorBtn">
+            BUG NOMOR
+        </button>
+
+        <button class="btn" id="groupBtn">
+            BUG GROUP
+        </button>
+
+    </div>
+
+    <!-- FORM -->
+
+    <div class="card">
+
+        <div class="label" id="targetLabel">
+            NOMOR TARGET
+        </div>
+
+        <input 
+        type="text"
+        class="input"
+        id="targetInput"
+        placeholder="Contoh : +62xxxxxxxxxx">
+
+        <br><br>
+
+        <div class="label">
+            PILIH FITUR
+        </div>
+
+        <select class="select">
+
+            <option>Crash</option>
+            <option>Crash hard</option>
+            <option>Force Close Wa</option>
+            <option>Delay</option>
+            <option>delay hard</option>
+
+        </select>
+
+        <button class="send" onclick="sendBug()">
+            SEND BUG
+        </button>
+
+        <div class="status" id="statusBox"></div>
+
+    </div>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="nav active">
+            🏠<br>Home
+        </div>
+
+        <div class="nav">
+            💬<br>Chat
+        </div>
+
+        <div class="nav">
+            🔔<br>Info
+        </div>
+
+        <div class="nav">
+            ⚙️<br>Tools
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let mode = "nomor";
+
+const nomorBtn = document.getElementById("nomorBtn");
+const groupBtn = document.getElementById("groupBtn");
+
+const targetLabel = document.getElementById("targetLabel");
+const targetInput = document.getElementById("targetInput");
+
+nomorBtn.onclick = () => {
+
+    mode = "nomor";
+
+    nomorBtn.classList.add("active");
+    groupBtn.classList.remove("active");
+
+    targetLabel.innerHTML = "NOMOR TARGET";
+
+    targetInput.placeholder = "Contoh : +62xxxxxxxxxx";
+}
+
+groupBtn.onclick = () => {
+
+    mode = "group";
+
+    groupBtn.classList.add("active");
+    nomorBtn.classList.remove("active");
+
+    targetLabel.innerHTML = "LINK GROUP";
+
+    targetInput.placeholder = "https://chat.whatsapp.com/...";
+}
+
+function sendBug(){
+
+    const value = targetInput.value;
+
+    const status = document.getElementById("statusBox");
+
+    if(value === ""){
+
+        alert("Masukan target terlebih dahulu!");
+
+        return;
+    }
+
+    status.style.display = "block";
+
+    status.innerHTML = `
+    <b>Status:</b> Sending...<br><br>
+    <b>Target:</b> ${value}<br>
+    <b>Mode:</b> ${mode}
+    `;
+
+    setTimeout(() => {
+
+        status.innerHTML = `
+        <b>Status:</b> Success ✔<br><br>
+        <b>Target:</b> ${value}<br>
+        <b>Mode:</b> ${mode}
+        `;
+
+    }, 2500);
+
+}
+
+</script>
+
+</body>
+</html>
